@@ -1,1 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Bermuda Triangle — Mysteries & Science</title>
+  <style>
+    :root {
+      --bg: #040b14;
+      --surface: #0b192c;
+      --accent: #00f0ff;
+      --warn: #ff5e5b;
+      --text: #e2ecf5;
+      --muted: #8aa2b8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    section {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 4rem 1.25rem;
+    }
+    h1, h2, h3 { line-height: 1.2; margin-bottom: 0.75rem; }
+    h1 { font-size: clamp(2rem, 5vw, 3.2rem); color: #fff; }
+    h2 { font-size: 1.75rem; color: var(--accent); border-bottom: 1px solid #16304d; padding-bottom: 0.5rem; }
+    p { color: var(--muted); margin-bottom: 1rem; }
+
+    /* Hero + Sonar */
+    .hero {
+      min-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      position: relative;
+    }
+    .sonar {
+      width: 220px;
+      height: 220px;
+      border-radius: 50%;
+      border: 2px solid rgba(0, 240, 255, 0.35);
+      position: relative;
+      margin-bottom: 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle, rgba(0,240,255,0.12) 0%, transparent 70%);
+    }
+    .sonar::before, .sonar::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      border: 1px solid var(--accent);
+      animation: pulse 3s infinite ease-out;
+    }
+    .sonar::after { animation-delay: 1.5s; }
+    .triangle-svg { width: 110px; height: 110px; stroke: var(--accent); fill: rgba(0, 240, 255, 0.1); stroke-width: 2; }
+    @keyframes pulse {
+      0% { transform: scale(0.4); opacity: 0.9; }
+      100% { transform: scale(1.35); opacity: 0; }
+    }
+    .coords { font-family: monospace; color: var(--accent); font-size: 0.9rem; letter-spacing: 1px; margin-bottom: 0.5rem; }
+
+    /* Timeline */
+    .timeline { border-left: 2px solid var(--accent); padding-left: 1.5rem; margin-top: 1.5rem; }
+    .event {
+      background: var(--surface);
+      padding: 1.25rem;
+      border-radius: 10px;
+      margin-bottom: 1.25rem;
+      position: relative;
+      border: 1px solid #152d47;
+    }
+    .event::before {
+      content: "";
+      width: 12px; height: 12px;
+      background: var(--accent);
+      border-radius: 50%;
+      position: absolute;
+      left: -1.92rem; top: 1.4rem;
+    }
+    .year { font-family: monospace; color: var(--accent); font-weight: bold; font-size: 0.95rem; }
+
+    /* Myth vs Science Toggle */
+    .toggle-bar { display: flex; gap: 0.75rem; margin: 1.25rem 0; }
+    button {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid #21446b;
+      padding: 0.65rem 1.2rem;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button.active { background: var(--accent); color: #040b14; border-color: var(--accent); }
+    .card-grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+    .card {
+      background: var(--surface);
+      padding: 1.25rem;
+      border-radius: 10px;
+      border-top: 3px solid var(--accent);
+    }
+    .card.myth { border-top-color: var(--warn); }
+
+    /* Flight 19 Simulator */
+    .sim-box {
+      background: var(--surface);
+      padding: 1.5rem;
+      border-radius: 12px;
+      border: 1px solid #1b3b5c;
+      margin-top: 1rem;
+    }
+    .sim-controls { display: flex; flex-direction: column; gap: 0.75rem; margin: 1rem 0; }
+    input[type="range"] { width: 100%; accent-color: var(--accent); }
+    .readout {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+      background: #06101d;
+      padding: 1rem;
+      border-radius: 8px;
+      font-family: monospace;
+    }
+    .status-ok { color: #38ef7d; }
+    .status-danger { color: var(--warn); }
+    footer { text-align: center; padding: 2.5rem 1rem; color: var(--muted); font-size: 0.85rem; }
+  </style>
+</head>
+<body>
+
+  <section class="hero">
+    <div class="sonar">
+      <svg class="triangle-svg" viewBox="0 0 100 100">
+        <polygon points="50,12 90,82 10,82" />
+      </svg>
+    </div>
+    <div class="coords">25.0000° N, 71.0000° W • ATLANTIC OCEAN</div>
+    <h1>The Bermuda Triangle</h1>
+    <p>Also known as the Devil's Triangle—a 500,000-square-mile region between Miami, Bermuda, and Puerto Rico where folklore collides with oceanography.</p>
+  </section>
+
+  <section>
+    <h2>Historical Incidents (1918–2015)</h2>
+    <div class="timeline">
+      <div class="event">
+        <div class="year">1918 • USS CYCLOPS</div>
+        <h3>306 Crew &amp; Passengers Vanish</h3>
+        <p>A 542-foot Navy collier disappeared without sending a distress signal between Barbados and Baltimore—the largest non-combat loss of life in U.S. Naval history.</p>
+      </div>
+      <div class="event">
+        <div class="year">1945 • FLIGHT 19</div>
+        <h3>Five Avenger Bombers Lost</h3>
+        <p>During a routine training flight from Fort Lauderdale, compass malfunctions and deteriorating weather led Lt. Charles Taylor's squadron off course over open ocean.</p>
+      </div>
+      <div class="event">
+        <div class="year">1948 • DC-3 NC16002</div>
+        <h3>Vanished 50 Miles South of Miami</h3>
+        <p>A commercial flight carrying 32 people disappeared just minutes before landing in clear skies, likely pushed off track by unexpected crosswinds.</p>
+      </div>
+      <div class="event">
+        <div class="year">2015 • SS EL FARO</div>
+        <h3>Lost in Hurricane Joaquin</h3>
+        <p>A 790-foot cargo ship sank near the Bahamas after losing propulsion inside a Category 4 hurricane; its wreck was later located at 15,000 feet.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Myth vs. Science</h2>
+    <p>Switch perspectives to compare popular legends against verified scientific explanations.</p>
+    <div class="toggle-bar">
+      <button id="btn-science" class="active" onclick="setMode('science')">Scientific Explanations</button>
+      <button id="btn-myth" onclick="setMode('myth')">Popular Myths</button>
+    </div>
+    <div id="cards" class="card-grid"></div>
+  </section>
+
+  <section>
+    <h2>Flight 19 Compass Drift Simulator</h2>
+    <p>Adjust compass declination error and crosswind drift to see how a small navigation error pushes an aircraft away from Florida toward the open Atlantic.</p>
+    <div class="sim-box">
+      <div class="sim-controls">
+        <label>Compass Error: <strong id="err-val">0°</strong></label>
+        <input type="range" id="err-slider" min="-30" max="30" value="0" oninput="updateSim()" />
+        <label>Crosswind Drift: <strong id="wind-val">0 knots</strong></label>
+        <input type="range" id="wind-slider" min="0" max="50" value="0" oninput="updateSim()" />
+      </div>
+      <div class="readout">
+        <div>Heading Deviation: <span id="dev-out">0 NM</span></div>
+        <div>Status: <span id="status-out" class="status-ok">ON COURSE TO BASE</span></div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    Built by Yashita Agrawal • Interactive Scrollytelling Project
+  </footer>
+
+  <script>
+    const data = {
+      science: [
+        { title: "Gulf Stream Current", text: "Swift 5-knot ocean currents rapidly scatter debris and erase surface wreckage within hours." },
+        { title: "Rogue Waves & Squalls", text: "Sudden tropical storms and 100-foot rogue waves can overwhelm vessels before an SOS is transmitted." },
+        { title: "Agonic Line Navigation", text: "True north and magnetic north align near the region, confusing pilots who mistakenly adjust for variation." }
+      ],
+      myth: [
+        { title: "Electronic Fog & Time Warps", text: "Stories claim glowing clouds disrupt cockpit instruments and warp time and distance." },
+        { title: "Atlantis Energy Crystals", text: "Folklore suggests sunken Atlantean technology interferes with ship compasses and sonar." },
+        { title: "Extraterrestrial Abductions", text: "Pop culture popularized theories of underwater UFO bases capturing planes and crews without a trace." }
+      ]
+    };
+
+    function setMode(mode) {
+      document.getElementById('btn-science').classList.toggle('active', mode === 'science');
+      document.getElementById('btn-myth').classList.toggle('active', mode === 'myth');
+      const container = document.getElementById('cards');
+      container.innerHTML = data[mode].map(item => `
+        <div class="card ${mode === 'myth' ? 'myth' : ''}">
+          <h3>${item.title}</h3>
+          <p>${item.text}</p>
+        </div>
+      `).join('');
+    }
+
+    function updateSim() {
+      const err = Math.abs(parseInt(document.getElementById('err-slider').value, 10));
+      const wind = parseInt(document.getElementById('wind-slider').value, 10);
+      document.getElementById('err-val').textContent = document.getElementById('err-slider').value + '°';
+      document.getElementById('wind-val').textContent = wind + ' knots';
+
+      const driftNM = Math.round(err * 4.2 + wind * 1.8);
+      document.getElementById('dev-out').textContent = driftNM + ' NM off track';
+
+      const statusEl = document.getElementById('status-out');
+      if (driftNM < 45) {
+        statusEl.textContent = 'ON COURSE TO BASE';
+        statusEl.className = 'status-ok';
+      } else if (driftNM < 110) {
+        statusEl.textContent = 'LOW FUEL WARNING — OFF COURSE';
+        statusEl.className = 'status-danger';
+      } else {
+        statusEl.textContent = 'CRITICAL — LOST OVER OPEN ATLANTIC';
+        statusEl.className = 'status-danger';
+      }
+    }
+
+    setMode('science');
+    updateSim();
+  </script>
+</body>
+</html>
 
